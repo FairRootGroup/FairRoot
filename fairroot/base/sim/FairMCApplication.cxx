@@ -451,17 +451,16 @@ TVirtualMCApplication* FairMCApplication::CloneForWorker() const
 //_____________________________________________________________________________
 void FairMCApplication::InitOnWorker()
 {
+    std::lock_guard guard(mtx);
+
     LOG(info) << "FairMCApplication::InitForWorker " << fRootManager->GetInstanceId() << " " << this;
 
     // Generate per-thread file name
     // and create a new sink on worker
     // moved to CloneForWorker and specific sink->CloneSink();
 
-    {
-        std::lock_guard guard(mtx);
-        fRootManager->InitSink();
-        RegisterOutput();
-    }
+    fRootManager->InitSink();
+    RegisterOutput();
 
     // Cache thread-local TVirtualMC::GetMC()
     fMC = TVirtualMC::GetMC();
@@ -934,11 +933,8 @@ void FairMCApplication::InitFinalizer()
     if (fFairTaskList) {
         InitTasks();
     }
-    {
-        std::lock_guard guard(mtx);
-        fRootManager->WriteFolder();
-        fRootManager->RemoveOutputFolderForMtMode();
-    }
+    fRootManager->WriteFolder();
+    fRootManager->RemoveOutputFolderForMtMode();
 }
 
 //_____________________________________________________________________________
