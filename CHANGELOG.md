@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 * No streamer is generated for `FairRootManager` any more
 
+### Bug fixes
+
+* GeoBase links ROOT's new `TGeometry` library, which holds `TRotMatrix`
+  from ROOT 6.42 on. Without it, linking GeoBase fails with an undefined
+  reference to `TRotMatrix::TRotMatrix`.
+
 ## 19.0.0 - 2024-05-17
 
 ### Breaking Changes
