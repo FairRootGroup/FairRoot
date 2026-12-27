@@ -62,7 +62,9 @@ target_link_libraries(${target}
   FairRoot::Tools
 
   ROOT::Geom
-  ROOT::Graf3d # TRotMatrix
+  ROOT::Graf3d
+  # ROOT 6.42 moved TRotMatrix out of Graf3d into its own TGeometry library.
+  $<TARGET_NAME_IF_EXISTS:ROOT::TGeometry>
 )
 
 fairroot_target_root_dictionary(${target}
